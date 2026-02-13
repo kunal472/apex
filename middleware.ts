@@ -27,6 +27,17 @@ export default clerkMiddleware(async (auth, req) => {
   const path = `${url.pathname}${searchParams.length > 0 ? `?${searchParams}` : ""
     }`;
 
+  // rewrites for admin dashboard
+  if (hostname == `admin.${process.env.NEXT_PUBLIC_ROOT_DOMAIN}`) {
+    // Basic protection (can be enhanced with metadata checks later)
+    if (isProtectedRoute(req)) {
+      await auth.protect();
+    }
+    return NextResponse.rewrite(
+      new URL(`/admin${path === "/" ? "" : path}`, req.url),
+    );
+  }
+
   // rewrites for app pages
   if (hostname == `app.${process.env.NEXT_PUBLIC_ROOT_DOMAIN}`) {
     if (isProtectedRoute(req)) {

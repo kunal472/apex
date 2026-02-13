@@ -32,6 +32,15 @@ Apex is a multi-tenant SaaS platform built with Next.js 16, PostgreSQL, and Cler
 - **Channels**: Per-tenant channels (`tenant-[id]`).
 - **Events**: Database writes trigger events to connected clients.
 
+### 5. Super Admin Dashboard
+- **Route**: `admin.localhost` -> `/app/admin`.
+- **Security**: 
+  - Restricted to specific admin users via Clerk metadata (TODO).
+  - API endpoints bypass RLS using the `postgres` superuser role to view global data.
+- **Capabilities**:
+  - Provision new tenants (INSERT into `tenants`).
+  - View cross-tenant statistics.
+
 ## Request Flow Diagram
 ```mermaid
 sequenceDiagram

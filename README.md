@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Apex SaaS Platform
+
+Apex is a modern, high-performance, multi-tenant SaaS platform built with Next.js 16, PostgreSQL, and Clerk Authentication. It features a "Shared Database, Shared Schema" architecture with strict Row-Level Security (RLS) for enterprise-grade data isolation.
+
+## Features
+
+-   **Multi-Tenancy**: Subdomain-based routing (`tenant-a.localhost`, `admin.localhost`).
+-   **Data Isolation**: Secure PostgreSQL RLS ensuring tenants never see each other's data.
+-   **Enterprise Auth**: Clerk Organization support mapped to database tenants.
+-   **Real-time Events**: Pusher integration for live activity feeds.
+-   **Super Admin Dashboard**: Centralized management for provisioning and analytics.
+-   **Premium UI**: Glassmorphism, Framer Motion animations, and modern aesthetics.
+
+## Tech Stack
+
+-   **Framework**: Next.js 16 (App Router)
+-   **Database**: PostgreSQL (Dockerized)
+-   **ORM**: Drizzle ORM
+-   **Auth**: Clerk
+-   **Real-time**: Pusher
+-   **Styling**: Tailwind CSS v4, Framer Motion
+-   **Testing**: Playwright
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+-   Node.js 20+
+-   Docker & Docker Compose
+-   Clerk Account
+-   Pusher Account
+
+### Environment Variables
+
+Copy `.env.example` to `.env.local` (create it if missing) and populate:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
+DATABASE_URL=postgres://postgres:password@localhost:5432/apex
+NEXT_PUBLIC_PUSHER_KEY=...
+NEXT_PUBLIC_PUSHER_CLUSTER=...
+pusher_app_id=...
+pusher_secret=...
+NEXT_PUBLIC_ROOT_DOMAIN=localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1.  Start the database:
+    ```bash
+    docker-compose up -d
+    ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
 
-## Learn More
+3.  Run migrations:
+    ```bash
+    npm run db:push
+    ```
 
-To learn more about Next.js, take a look at the following resources:
+4.  Start the development server:
+    ```bash
+    npm run dev
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Usage
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 1. Landing Page
+Visit `http://localhost:3000` to see the public marketing page.
 
-## Deploy on Vercel
+### 2. Tenant Dashboard
+Visit `http://tenant-a.localhost:3000` (or any subdomain) to access the isolated tenant environment.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Admin Dashboard
+Visit `http://admin.localhost:3000` to access the Super Admin Dashboard.
+-   Manage Tenants (Create, Delete)
+-   View Global Analytics
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for a deep dive into the system design, RLS policies, and request flow.
