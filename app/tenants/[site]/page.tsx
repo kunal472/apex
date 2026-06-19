@@ -6,6 +6,6 @@ export default async function SitePage({
   params: Promise<{ site: string }>;
 }) {
   const { site } = await params;
-  
+  console.log(site);
   return <TenantDashboard site={site} />;
 }

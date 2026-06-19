@@ -1,4 +1,4 @@
-
+"use client"
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -59,7 +59,7 @@ export default function HomePage() {
            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
            className="flex gap-4"
         >
-            <Link href="/tenants/tenant-a.localhost:3000">
+            <Link href="/tenants/company2.localhost:3000">
               <button className="group flex items-center gap-2 px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-all hover:scale-105 shadow-lg shadow-blue-500/25">
                 Visit Demo Tenant <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
@@ -93,7 +93,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-xl font-semibold">Data Isolation</h3>
                 <p className="text-gray-400 text-sm">
-                    Row-Level Security (RLS) ensures one tenant never sees another's data.
+                    Row-Level Security (RLS) ensures one tenant never sees another&apos;s data.
                 </p>
             </div>
         </GlassCard>
